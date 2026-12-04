@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEDSWU 41</title>
-<meta name="description" content="รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41">
 <meta name="apple-mobile-web-app-title" content="MEDSWU 41">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,41 +11,25 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="hero.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f8f3f0;color:#29151b;font-family:"IBM Plex Sans Thai",-apple-system,system-ui,sans-serif}
-body{min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 92% 12%,#edd9db 0,transparent 46%),#f8f3f0;padding:0 clamp(20px,5vw,64px) env(safe-area-inset-bottom)}
-header{width:min(1220px,100%);margin:0 auto;display:flex;align-items:center;gap:12px;min-height:84px;padding-top:env(safe-area-inset-top);border-bottom:1px solid #e5d5d8;font:700 1.15rem/1.2 Anuphan,sans-serif;color:#721c34}
-header img{width:42px;height:42px;border-radius:11px;box-shadow:0 4px 10px rgba(114,28,52,.15)}
-main{width:min(1220px,100%);margin:0 auto;align-self:center;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(28px,6vw,88px)}
-h1{margin:0;color:#721c34;font:700 clamp(2.8rem,5.6vw,5.35rem)/1.1 Anuphan,sans-serif;letter-spacing:-.045em}
-h1 span{display:block}
-.intro{max-width:31rem;margin:22px 0 0;color:#635057;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.65}
-.go{display:inline-flex;align-items:center;justify-content:center;margin-top:30px;min-height:54px;padding:12px 28px;border-radius:12px;background:#901632;color:#fff;font-size:1.06rem;font-weight:600;text-decoration:none;box-shadow:0 8px 18px #75132a28}
-.go:active{background:#701127}
-.note{margin:14px 0 0;font-size:14px;color:#635057}
-.hint{margin:18px 0 0;font-size:13px;color:#8a767c}
-.hint[hidden]{display:none}
-.photo{display:block;width:100%;height:auto;max-height:74svh;object-fit:cover;border-radius:26px 90px 26px 26px;box-shadow:0 30px 60px rgba(41,21,27,.22)}
-@media(max-width:760px){main{grid-template-columns:1fr;gap:26px}.photo{order:-1;max-height:36svh;border-radius:22px 56px 22px 22px}h1{font-size:3.1rem}header{min-height:68px}}
+html,body{margin:0;height:100%;background:#f8f3f0;font-family:"IBM Plex Sans Thai",-apple-system,system-ui,sans-serif;color:#29151b}
+main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:112px;height:112px;border-radius:26px;border:1px solid #ead9dc;box-shadow:0 12px 28px rgba(126,31,52,.16)}
+h1{margin:18px 0 6px;color:#721c34;font:700 30px/1.2 Anuphan,sans-serif}
+p{margin:0 0 22px;color:#635057;line-height:1.6}
+p[hidden]{display:none}
+a{display:inline-block;padding:14px 28px;border-radius:12px;background:#901632;color:#fff;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="">MEDSWU 41</header>
-<main>
-  <div>
-    <h1>MEDSWU<span>41</span></h1>
-    <p class="intro">รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41</p>
-    <a class="go" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a>
-    <p class="note">ใช้บัญชีมหาวิทยาลัย <strong>@g.swu.ac.th</strong> เพื่อเข้าคลัง</p>
-    <p class="hint" id="hint">💡 กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” เพื่อให้มีไอคอน MD41 บนมือถือ</p>
-  </div>
-  <img class="photo" src="hero.jpg" alt="" width="600" height="750" fetchpriority="high">
-</main>
-<script>
-if (navigator.standalone || matchMedia('(display-mode: standalone)').matches || !/iPhone|iPad|Android/i.test(navigator.userAgent)) document.getElementById('hint').hidden = true;
-</script>
+<main><div>
+<img src="icon-512.png" alt="MD41">
+<h1>MEDSWU 41</h1>
+<p id="hint">กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<br>เพื่อให้มีไอคอน MD41 บนมือถือ</p>
+<a href="welcome.html">เข้า MEDSWU 41</a>
+</div></main>
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||!/iPhone|iPad|Android/i.test(navigator.userAgent))document.getElementById('hint').hidden=true</script>
 </body>
 </html>
