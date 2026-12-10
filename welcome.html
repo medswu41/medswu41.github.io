@@ -43,10 +43,16 @@ h1 .a{display:inline-block}
 /* Hidden only until GSAP runs; a timer shows everything if it never loads. */
 .anim .a{visibility:hidden}
 @media(max-width:760px){.photo{order:-1;max-height:36svh;border-radius:22px 56px 22px 22px}.photo img{max-height:36svh}}
+
+/* 3D layer: desktop only, never blocks content */
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.16,1,.3,1)}
+#stage.on{opacity:1}
+header,main{position:relative;z-index:1}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim");setTimeout(function(){document.documentElement.classList.remove("anim")},2500)}</script>
 </head>
 <body>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="a"><a href="./" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-192.png" alt="">MEDSWU 41</a></header>
 <main>
   <div>
@@ -81,6 +87,45 @@ h1 .a{display:inline-block}
     var mx=gsap.quickTo(img,"x",{duration:.9,ease:"power3"}),my=gsap.quickTo(img,"y",{duration:.9,ease:"power3"});
     addEventListener("pointermove",function(e){mx((e.clientX/innerWidth-.5)*-14);my((e.clientY/innerHeight-.5)*-10);});
   }
+})();
+</script>
+<script>
+/* Optional 3D: only on a fast desktop with a mouse, motion allowed, WebGL present. */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!matchMedia("(hover:hover) and (pointer:fine) and (min-width:761px)").matches)return;
+  if((navigator.hardwareConcurrency||2)<4||navigator.connection&&navigator.connection.saveData)return;
+  var c=document.getElementById("stage");
+  try{if(!c.getContext("webgl2")&&!c.getContext("webgl"))return;}catch(e){return;}
+  function go(){
+    import("./three-lite.js").then(function(T){
+      var r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,powerPreference:"low-power"});
+      r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+      var sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=9;
+      var g=new T.Group();sc.add(g);
+      var geo=new T.TorusKnotGeometry(2.4,.62,160,18,2,3);
+      var lines=new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x901632,transparent:true,opacity:.16}));
+      g.add(lines);
+      var pts=new T.Points(geo,new T.PointsMaterial({color:0xa27a3c,size:.035,transparent:true,opacity:.7}));
+      g.add(pts);
+      g.scale.setScalar(.66);g.position.set(4.4,2,0);
+      function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+      size();addEventListener("resize",size);
+      var mx=0,my=0,tx=0,ty=0,run=true;
+      addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);});
+      document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)loop();});
+      var t0=performance.now();
+      function loop(){
+        if(!run)return;
+        var t=(performance.now()-t0)/1000;
+        mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+        g.rotation.y=t*.12+mx*.6;g.rotation.x=t*.07+my*.4;
+        r.render(sc,cam);requestAnimationFrame(loop);
+      }
+      loop();c.classList.add("on");
+    }).catch(function(){});
+  }
+  if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
 </script>
 </body>
