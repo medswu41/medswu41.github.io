@@ -4,167 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEDSWU 41</title>
-<meta name="description" content="รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41">
+<meta name="description" content="คลังคลิปเลคเชอร์ สรุป และข้อสอบเก่าของนิสิตแพทย์ มศว รุ่น 41">
 <meta name="apple-mobile-web-app-title" content="MEDSWU 41">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#f8f3f0">
+<meta name="theme-color" content="#eef1ef">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="app/app.css?v=1">
+<script>try{var t=localStorage.getItem("ml41-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f8f3f0;color:#29151b;font-family:"IBM Plex Sans Thai",-apple-system,system-ui,sans-serif}
-body{min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 92% 12%,#edd9db 0,transparent 46%),#f8f3f0;padding:0 clamp(20px,5vw,64px) env(safe-area-inset-bottom)}
-header{width:min(1220px,100%);margin:0 auto;display:flex;align-items:center;gap:12px;min-height:84px;padding-top:env(safe-area-inset-top);border-bottom:1px solid #e5d5d8;font:700 1.15rem/1.2 Anuphan,sans-serif;color:#721c34}
-header img{width:42px;height:42px;border-radius:11px;box-shadow:0 4px 10px rgba(114,28,52,.15)}
-main{width:min(1220px,100%);margin:0 auto;align-self:center;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(28px,6vw,88px)}
-h1{margin:0;color:#721c34;font:700 clamp(2.8rem,5.6vw,5.35rem)/1.1 Anuphan,sans-serif;letter-spacing:-.045em}
-h1 span{display:block}
-.intro{max-width:31rem;margin:22px 0 0;color:#635057;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.65}
-.go{display:inline-flex;align-items:center;justify-content:center;margin-top:30px;min-height:54px;padding:12px 28px;border-radius:12px;background:#901632;color:#fff;font-size:1.06rem;font-weight:600;text-decoration:none;box-shadow:0 8px 18px #75132a28}
-.go:active{background:#701127}
-.note{margin:14px 0 0;font-size:14px;color:#635057}
-.hint{margin:18px 0 0;font-size:13px;color:#8a767c}
-.hint[hidden]{display:none}
-
-@media(max-width:760px){main{grid-template-columns:1fr;gap:26px}h1{font-size:3.1rem}header{min-height:68px}}
-
-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-h1 .a{display:inline-block}
-.n41{color:#b5475f}
-.photo{overflow:hidden;border-radius:26px 90px 26px 26px;box-shadow:0 30px 60px rgba(41,21,27,.22);max-height:74svh}
-.photo img{display:block;width:100%;height:100%;max-height:74svh;object-fit:cover;transform-origin:60% 40%}
-.go{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms}
-.go:active{transform:scale(.97)}
-.go:focus-visible{outline:3px solid #721c34;outline-offset:3px}
-/* Hidden only until GSAP runs; a timer shows everything if it never loads. */
-.anim .a{visibility:hidden}
-@media(max-width:760px){.photo{order:-1;max-height:36svh;border-radius:22px 56px 22px 22px}.photo img{max-height:36svh}}
-
-/* 3D layer: desktop only, never blocks content */
-#stage{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.16,1,.3,1)}
-#stage.on{opacity:1}
-header,main{position:relative;z-index:1}
-
-/* story */
-.story{width:min(1220px,100%);margin:0 auto;padding-block:clamp(40px,8vw,120px) clamp(60px,9vw,140px);position:relative;z-index:1}
-.story h2{margin:0 0 clamp(28px,4vw,56px);color:#721c34;font:700 clamp(2rem,4.2vw,3.6rem)/1.12 Anuphan,sans-serif;letter-spacing:-.03em;max-width:26ch;text-wrap:balance}
-.feats{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,26px)}
-.f{grid-column:span 6;background:rgba(255,252,251,.78);border:1px solid #e5d5d8;border-radius:26px;padding:clamp(22px,3vw,40px);min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:26px;backdrop-filter:blur(6px)}
-.f.wide{grid-column:span 12;min-height:0;flex-direction:row;align-items:center}
-.f h3{margin:0 0 8px;color:#29151b;font:700 clamp(1.3rem,2vw,1.75rem)/1.2 Anuphan,sans-serif}
-.f p{margin:0;color:#635057;line-height:1.65;max-width:34rem}
-.viz{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.q{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;background:#fff;border:1px solid #e5d5d8;font-weight:600;color:#29151b}
-.q i{font-style:normal;color:#b5475f;margin-left:2px}
-.chip{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;background:#901632;color:#fff;font-weight:600}
-.bar2{flex:1;min-width:140px;height:10px;border-radius:99px;background:#eddfe1;overflow:hidden}
-.bar2 b{display:block;height:100%;width:62%;border-radius:inherit;background:#901632;transform-origin:left}
-.tiles{display:flex;gap:10px}
-.tiles span{min-width:64px;padding:12px 8px;border-radius:14px;background:#f3e6e8;text-align:center;font:700 1.5rem/1 Anuphan,sans-serif;color:#721c34;font-variant-numeric:tabular-nums}
-.tiles small{display:block;margin-top:6px;font:500 .72rem/1 "IBM Plex Sans Thai",sans-serif;color:#8a767c}
-.final{margin-top:clamp(40px,7vw,100px);text-align:left}
-.final .go{margin-top:6px}
-@media(max-width:760px){.f,.f.wide{grid-column:span 12;min-height:0;flex-direction:column;align-items:stretch}}
+body{min-height:100svh}
+.w-top{display:flex;align-items:center;gap:12px;padding:22px clamp(20px,5vw,64px);font:700 18px/1 var(--serif);color:var(--wine)}
+.w-top img{width:40px;height:40px;border-radius:11px}
+.w-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;min-height:calc(100svh - 90px);padding:0 clamp(20px,5vw,64px) clamp(30px,6vh,60px)}
+.w-hero h1{font:800 clamp(64px,10vw,150px)/.9 var(--serif);letter-spacing:-.05em;margin:0}
+.w-hero h1 span{display:block;color:var(--wine)}
+.w-hero p{margin:26px 0 0;color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:36ch}
+.w-go{display:inline-flex;align-items:center;min-height:56px;margin-top:32px;padding:0 28px;border-radius:12px;background:var(--wine);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.w-go:hover{background:var(--wine2)}
+[data-theme=dark] .w-go{color:#1a0a0e}
+.w-note{font-size:14px;color:var(--faint);margin-top:14px!important}
+.w-heart{position:relative;align-self:stretch;min-height:460px}
+.w-heart canvas{position:absolute;inset:-8% -14% -8% -8%;width:122%;height:116%}
+.w-cap{position:absolute;right:6%;bottom:2%;font-size:13px;color:var(--faint)}
+.w-list{padding:clamp(40px,8vw,110px) clamp(20px,5vw,64px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.w-list h2{font-size:clamp(30px,3.6vw,48px);position:sticky;top:30px;align-self:start}
+.w-list dl{margin:0;display:grid}
+.w-list dt{font:700 clamp(20px,2vw,24px)/1.3 var(--serif);padding-top:22px}
+.w-list dd{margin:6px 0 0;padding-bottom:22px;border-bottom:1px solid var(--line);color:var(--mute);max-width:52ch}
+.w-end{padding:0 clamp(20px,5vw,64px) 80px}
+@media(max-width:860px){.w-hero{grid-template-columns:1fr;min-height:0}.w-heart{order:-1;min-height:300px;margin:0 -20px}.w-heart canvas{inset:0;width:100%;height:100%}.w-list{grid-template-columns:1fr}.w-list h2{position:static}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim");setTimeout(function(){document.documentElement.classList.remove("anim")},2500)}</script>
 </head>
 <body>
-<canvas id="stage" aria-hidden="true"></canvas>
-<header class="a"><a href="./" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-192.png" alt="">MEDSWU 41</a></header>
+<header class="w-top"><img src="icon-192.png" alt="">MEDSWU 41</header>
 <main>
+<section class="w-hero">
   <div>
-    <h1><span class="ln"><span class="a w">MEDSWU</span></span><span class="ln"><span class="a n41">41</span></span></h1>
-    <p class="intro a">รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41</p>
-    <a class="go a" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a>
-    <p class="note a">ใช้บัญชีมหาวิทยาลัย <strong>@g.swu.ac.th</strong> เพื่อเข้าคลัง</p>
-    
+    <h1>MEDSWU<span>41</span></h1>
+    <p>คลังคลิปเลคเชอร์ สรุป และข้อสอบเก่าของนิสิตแพทย์ มศว รุ่น 41 รวมไว้ในที่เดียว</p>
+    <a class="w-go" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a>
+    <p class="w-note">ใช้บัญชีมหาวิทยาลัย @g.swu.ac.th</p>
   </div>
-  <div class="photo a"><img src="hero.jpg" alt="" width="600" height="750" fetchpriority="high"></div>
-</main>
-
-<section class="story" aria-labelledby="st">
-<h2 id="st">ทบทวนให้ถูกที่ ถูกเวลา ก่อนวันสอบ</h2>
-<div class="feats">
-<article class="f rv"><div><h3>ค้นหาเร็ว พิมพ์สั้นก็เจอ</h3><p>พิมพ์แค่ 18 ก็ได้เลคเชอร์ที่ 18 สะกดผิดเล็กน้อยก็ยังหาเจอ</p></div><div class="viz"><span class="q">18<i>|</i></span><span class="chip">Lec 18</span></div></article>
-<article class="f rv"><div><h3>รู้ว่าดูถึงไหนแล้ว</h3><p>ติ๊กคลิปที่ดูแล้ว ระบบสรุปเป็นเปอร์เซ็นต์ของแต่ละวิชา และขึ้นป้ายให้เมื่อดูครบ</p></div><div class="viz"><div class="bar2"><b></b></div></div></article>
-<article class="f wide rv"><div><h3>นับถอยหลังสอบ และบอกว่าต้องดูอะไรต่อ</h3><p>หน้าแรกบอกว่าสอบครั้งถัดไปคือเมื่อไร และเหลือคลิปที่ออกสอบอีกกี่คลิปที่ยังไม่ได้ดู</p></div><div class="viz tiles" aria-hidden="true"><span>10<small>วัน</small></span><span>18<small>ชั่วโมง</small></span><span>28<small>นาที</small></span></div></article>
-<article class="f rv"><div><h3>คลิปใหม่เข้าคลังเอง</h3><p>ซิงก์จาก YouTube และ Google Drive ทุก 15 นาที ไม่ต้องรอใครมาอัปเดต</p></div></article>
-<article class="f rv"><div><h3>อ่านสบายตาทั้งกลางวันและกลางคืน</h3><p>เปลี่ยนโหมดสีได้ ใช้ได้บนมือถือและคอมพิวเตอร์ และมีแจ้งเตือนสอบกับแล็บในกลุ่ม Telegram ของรุ่น</p></div></article>
-</div>
-<div class="final rv"><h2>พร้อมแล้วเข้าไปได้เลย</h2><a class="go" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a></div>
+  <div class="w-heart"><canvas id="h" aria-hidden="true"></canvas><span class="w-cap" id="cap"></span></div>
 </section>
-<script src="gsap.min.js"></script>
-<script src="ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  var root=document.documentElement;
-  if(!window.gsap||!root.classList.contains("anim")){root.classList.remove("anim");return;}
-  var ease="expo.out";
-  gsap.set(".a",{visibility:"visible"});
-  root.classList.remove("anim");
-  var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
-  var tl=gsap.timeline({defaults:{ease:ease}});
-  tl.from(".photo",{clipPath:"inset(18% 0% 0% 22% round 26px 90px 26px 26px)",duration:1.1},0)
-    .fromTo(".photo img",{scale:1.14},{scale:fine?1.04:1,duration:1.6},0)
-    .from("header",{autoAlpha:0,y:-8,duration:.5},.05)
-    .from("h1 .w",{yPercent:105,duration:.8},.15)
-    .from("h1 .n41",{yPercent:105,duration:.8},.24)
-    .from(".intro,.go,.note",{autoAlpha:0,y:12,duration:.6,stagger:.06},.38);
-  // On a desktop, the photo drifts a few pixels with the mouse.
-  if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray('.rv').forEach(function(el){gsap.from(el,{autoAlpha:0,y:28,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});});
-    gsap.fromTo('.bar2 b',{scaleX:0},{scaleX:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.bar2',start:'top 90%',once:true}});
-    gsap.to('.photo img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.photo',start:'top bottom',end:'bottom top',scrub:.6}});
-  }
-  if(fine){
-    var img=document.querySelector(".photo img");
-    var mx=gsap.quickTo(img,"x",{duration:.9,ease:"power3"}),my=gsap.quickTo(img,"y",{duration:.9,ease:"power3"});
-    addEventListener("pointermove",function(e){mx((e.clientX/innerWidth-.5)*-14);my((e.clientY/innerHeight-.5)*-10);});
-  }
-})();
-</script>
-<script>
-/* Optional 3D: only on a fast desktop with a mouse, motion allowed, WebGL present. */
-(function(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  if(!matchMedia("(hover:hover) and (pointer:fine) and (min-width:761px)").matches)return;
-  if((navigator.hardwareConcurrency||2)<4||navigator.connection&&navigator.connection.saveData)return;
-  var c=document.getElementById("stage");
-  try{if(!c.getContext("webgl2")&&!c.getContext("webgl"))return;}catch(e){return;}
-  function go(){
-    import("./three-lite.js").then(function(T){
-      var r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,powerPreference:"low-power"});
-      r.setPixelRatio(Math.min(devicePixelRatio,1.5));
-      var sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=9;
-      var g=new T.Group();sc.add(g);
-      var geo=new T.TorusKnotGeometry(2.4,.62,160,18,2,3);
-      var lines=new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x901632,transparent:true,opacity:.16}));
-      g.add(lines);
-      var pts=new T.Points(geo,new T.PointsMaterial({color:0xa27a3c,size:.035,transparent:true,opacity:.7}));
-      g.add(pts);
-      g.scale.setScalar(.66);g.position.set(4.4,2,0);
-      function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-      size();addEventListener("resize",size);
-      var mx=0,my=0,tx=0,ty=0,run=true;
-      addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);});
-      document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)loop();});
-      var t0=performance.now();
-      function loop(){
-        if(!run)return;
-        var t=(performance.now()-t0)/1000;
-        mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-        g.rotation.y=t*.12+mx*.6+scrollY*.0016;g.position.y=2+scrollY*.002;g.rotation.x=t*.07+my*.4;
-        r.render(sc,cam);requestAnimationFrame(loop);
-      }
-      loop();c.classList.add("on");
-    }).catch(function(){});
-  }
-  if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
-})();
+<section class="w-list" aria-labelledby="lt">
+  <h2 id="lt">ข้างในมีอะไร</h2>
+  <dl>
+    <dt>นับถอยหลังสอบ และบอกว่าต้องดูคลิปไหน</dt><dd>อ่านกำหนดสอบจากปฏิทินของคณะ แล้วนับเฉพาะเลคเชอร์ในช่วงที่ออกสอบที่คุณยังไม่ได้ดู</dd>
+    <dt>ค้นหาได้ทุกอย่างจากช่องเดียว</dt><dd>กด Ctrl K แล้วพิมพ์ 18 ก็เจอเลคเชอร์ที่ 18 พิมพ์รหัสวิชาหรือชื่อเรื่องที่สะกดผิดนิดหน่อยก็ยังเจอ</dd>
+    <dt>คลังข้อสอบรวมทุกวิชา</dt><dd>สรุปและ Mock ของทุกวิชาอยู่หน้าเดียว วิชาที่ใกล้สอบที่สุดขึ้นก่อน</dd>
+    <dt>คลิปใหม่เข้าคลังเอง</dt><dd>ดึงจาก YouTube และ Google Drive ของรุ่นทุก 15 นาที และแจ้งในกลุ่ม Telegram ของรุ่น</dd>
+    <dt>รู้ว่าดูถึงไหนแล้ว</dt><dd>ติ๊กคลิปที่ดูแล้ว เห็นเปอร์เซ็นต์ของแต่ละวิชา เทียบกับค่าเฉลี่ยของรุ่นได้ ใช้ได้ทั้งมือถือและคอม ทั้งโหมดกลางวันและกลางคืน</dd>
+  </dl>
+</section>
+<div class="w-end"><a class="w-go" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าคลัง</a></div>
+</main>
+<script type="module">
+import("./app/heart.js?v=1").then(m => {
+  const h = m.mountHeart(document.getElementById("h"), { dark: document.documentElement.dataset.theme === "dark", bpm: 66 });
+  document.getElementById("cap").textContent = "หัวใจของรุ่น 41";
+}).catch(() => {});
 </script>
 </body>
 </html>
