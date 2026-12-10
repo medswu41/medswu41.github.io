@@ -12,23 +12,38 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="hero.jpg">
+<link rel="prefetch" href="welcome.html">
+<link rel="prefetch" href="gsap.min.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
 <style>
 html,body{margin:0;height:100%;background:#f8f3f0;font-family:"IBM Plex Sans Thai",-apple-system,system-ui,sans-serif;color:#29151b}
+body{background:radial-gradient(70vmax 50vmax at 50% 30%,#f0dfe1,transparent 70%),#f8f3f0}
 main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-img{width:112px;height:112px;border-radius:26px;border:1px solid #ead9dc;box-shadow:0 12px 28px rgba(126,31,52,.16)}
+.logo{display:block;margin:0 auto;width:112px;height:112px;border-radius:26px;box-shadow:0 12px 28px rgba(126,31,52,.16)}
 h1{margin:18px 0 6px;color:#721c34;font:700 30px/1.2 Anuphan,sans-serif}
 p{margin:0 0 22px;color:#635057;line-height:1.6}
 p[hidden]{display:none}
-a{display:inline-block;padding:14px 28px;border-radius:12px;background:#901632;color:#fff;text-decoration:none;font-weight:600}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:12px;background:#901632;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 18px #75132a28;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms}
+a:active{transform:scale(.97);background:#701127}
+a:focus-visible{outline:3px solid #721c34;outline-offset:3px}
+/* One moment: the heartbeat on the book draws itself, then the page settles in. */
+@media (prefers-reduced-motion:no-preference){
+.logo{animation:pop 520ms cubic-bezier(.23,1,.32,1) both}
+.ecg{stroke-dasharray:1;stroke-dashoffset:1;animation:beat 760ms cubic-bezier(.77,0,.175,1) 320ms forwards}
+.rise{animation:rise 480ms cubic-bezier(.23,1,.32,1) both}
+h1.rise{animation-delay:420ms}p.rise{animation-delay:480ms}a.rise{animation-delay:540ms}
+}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes beat{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
 <main><div>
-<img src="icon-512.png" alt="MD41">
-<h1>MEDSWU 41</h1>
-<p id="hint">กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<br>เพื่อให้มีไอคอน MD41 บนมือถือ</p>
-<a href="welcome.html">เข้า MEDSWU 41</a>
+<svg class="logo" viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="MD41"><rect width="120" height="120" rx="28" fill="#fbf3ef"/><rect x=".5" y=".5" width="119" height="119" rx="27.5" fill="none" stroke="#7e1f34" stroke-opacity=".15"/><g fill="#7e1f34"><path d="M58.6 27c-6-4-15-4.6-22-2.2v26c7-2.4 16-1.8 22 2.2Z"/><path d="M61.4 27c6-4 15-4.6 22-2.2v26c-7-2.4-16-1.8-22 2.2Z"/></g><path class="ecg" pathLength="1" d="M42 38h7l2.5-5 3.5 10 3-7 1.5 2h18" fill="none" stroke="#fbf3ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(20.58 93)" fill="#7e1f34" d="M12.24 0.3Q11.21 -2.19 10.21 -4.64Q9.20 -7.10 8.19 -9.57Q7.94 -10.13 7.57 -11.17Q7.19 -12.20 6.79 -13.55Q6.39 -14.91 6.06 -16.34Q6.12 -14.67 6.15 -13.18Q6.18 -11.7 6.14 -10.35Q6.14 -9.69 6.14 -9.0Q6.14 -8.31 6.13 -7.63Q6.12 -6.96 6.12 -6.28Q6.12 -5.60 6.12 -4.92Q6.12 -4.10 6.07 -3.35Q6.02 -2.61 5.97 -2.21Q6.47 -2.28 7.21 -2.29Q7.94 -2.31 8.25 -2.31V0.0H1.41V-1.98Q2.1 -2.01 2.56 -2.16Q3.03 -2.31 3.28 -2.84Q3.54 -3.38 3.54 -4.59L3.71 -16.08Q3.75 -16.89 3.78 -17.64Q3.81 -18.39 3.84 -18.77Q3.36 -18.75 2.63 -18.73Q1.92 -18.72 1.58 -18.68V-21.0H8.21L12.75 -9.38Q13.02 -8.7 13.35 -7.78Q13.68 -6.87 13.98 -6.01Q14.28 -5.16 14.43 -4.64H14.45Q14.85 -5.7 15.18 -6.68Q15.51 -7.68 15.87 -8.61Q17.04 -11.73 18.19 -14.82Q19.34 -17.91 20.52 -21.0H27.45V-19.02Q26.79 -18.99 26.28 -18.83Q25.77 -18.68 25.51 -18.16Q25.25 -17.64 25.29 -16.41L25.74 -4.92Q25.8 -4.10 25.74 -3.35Q25.68 -2.61 25.61 -2.21Q26.13 -2.28 26.86 -2.29Q27.59 -2.31 27.9 -2.31V0.0H19.56V-1.98Q20.25 -2.01 20.74 -2.16Q21.24 -2.31 21.49 -2.84Q21.75 -3.38 21.68 -4.59L21.45 -10.95Q21.45 -11.30 21.39 -12.19Q21.33 -13.08 21.28 -14.14Q21.24 -15.20 21.21 -16.14Q21.11 -15.93 21.02 -15.73Q20.93 -15.54 20.88 -15.33L15.03 0.3Z M30.66 -1.98Q31.35 -2.01 31.81 -2.16Q32.28 -2.31 32.53 -2.84Q32.79 -3.38 32.79 -4.59V-16.08Q32.79 -16.89 32.83 -17.64Q32.88 -18.39 32.91 -18.77Q32.43 -18.75 31.71 -18.73Q30.99 -18.72 30.66 -18.68V-21.0L39.39 -21.02Q42.36 -21.02 44.53 -20.14Q46.71 -19.25 48.10 -17.75Q49.5 -16.25 50.19 -14.41Q50.87 -12.57 50.87 -10.70Q50.87 -8.87 50.23 -6.98Q49.59 -5.1 48.21 -3.52Q46.83 -1.95 44.61 -0.97Q42.39 0.0 39.24 0.0H30.66ZM37.14 -4.92Q37.14 -4.10 37.11 -3.35Q37.08 -2.61 37.01 -2.21Q37.32 -2.25 37.84 -2.23Q38.37 -2.21 38.94 -2.20Q39.51 -2.19 39.87 -2.19Q41.51 -2.19 42.70 -2.84Q43.89 -3.51 44.65 -4.63Q45.42 -5.76 45.78 -7.17Q46.14 -8.58 46.14 -10.08Q46.14 -13.13 45.3 -15.09Q44.46 -17.04 42.94 -18.0Q41.43 -18.96 39.33 -19.02Q38.61 -19.05 38.11 -18.88Q37.62 -18.72 37.37 -18.18Q37.14 -17.64 37.14 -16.47Z"/><path transform="translate(72.51 93)" fill="#b5475f" d="M6.02 0.0 6.09 -1.31Q6.98 -1.36 7.54 -1.65Q8.10 -1.94 8.38 -2.66Q8.67 -3.38 8.73 -4.71L8.78 -5.67H0.06L0.15 -7.58L11.26 -21.48H12.54L11.90 -7.70L14.88 -7.68L14.77 -5.67H11.81L11.71 -3.48Q11.68 -2.89 11.64 -2.41Q11.59 -1.92 11.46 -1.49L13.79 -1.58L13.69 0.0ZM8.89 -7.74 9.36 -16.48H9.31L2.32 -7.83Z M24.19 -21.48 23.28 -3.81Q23.25 -3.16 23.20 -2.55Q23.15 -1.94 23.07 -1.53Q23.65 -1.57 24.32 -1.60Q24.98 -1.62 25.50 -1.64L25.42 0.0H17.62L17.67 -1.31Q18.61 -1.36 19.16 -1.69Q19.71 -2.02 19.98 -2.70Q20.26 -3.38 20.30 -4.46L20.91 -17.92L17.34 -15.73L16.66 -16.93L22.90 -21.48Z"/></svg>
+<h1 class="rise">MEDSWU 41</h1>
+<p id="hint" class="rise">กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<br>เพื่อให้มีไอคอน MD41 บนมือถือ</p>
+<a class="rise" href="welcome.html">เข้า MEDSWU 41</a>
 </div></main>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||!/iPhone|iPad|Android/i.test(navigator.userAgent))document.getElementById('hint').hidden=true</script>
 </body>

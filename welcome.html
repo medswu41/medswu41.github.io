@@ -29,21 +29,59 @@ h1 span{display:block}
 .note{margin:14px 0 0;font-size:14px;color:#635057}
 .hint{margin:18px 0 0;font-size:13px;color:#8a767c}
 .hint[hidden]{display:none}
-.photo{display:block;width:100%;height:auto;max-height:74svh;object-fit:cover;border-radius:26px 90px 26px 26px;box-shadow:0 30px 60px rgba(41,21,27,.22)}
-@media(max-width:760px){main{grid-template-columns:1fr;gap:26px}.photo{order:-1;max-height:36svh;border-radius:22px 56px 22px 22px}h1{font-size:3.1rem}header{min-height:68px}}
+
+@media(max-width:760px){main{grid-template-columns:1fr;gap:26px}h1{font-size:3.1rem}header{min-height:68px}}
+
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .a{display:inline-block}
+.n41{color:#b5475f}
+.photo{overflow:hidden;border-radius:26px 90px 26px 26px;box-shadow:0 30px 60px rgba(41,21,27,.22);max-height:74svh}
+.photo img{display:block;width:100%;height:100%;max-height:74svh;object-fit:cover;transform-origin:60% 40%}
+.go{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms}
+.go:active{transform:scale(.97)}
+.go:focus-visible{outline:3px solid #721c34;outline-offset:3px}
+/* Hidden only until GSAP runs; a timer shows everything if it never loads. */
+.anim .a{visibility:hidden}
+@media(max-width:760px){.photo{order:-1;max-height:36svh;border-radius:22px 56px 22px 22px}.photo img{max-height:36svh}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim");setTimeout(function(){document.documentElement.classList.remove("anim")},2500)}</script>
 </head>
 <body>
-<header><a href="./" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-192.png" alt="">MEDSWU 41</a></header>
+<header class="a"><a href="./" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-192.png" alt="">MEDSWU 41</a></header>
 <main>
   <div>
-    <h1>MEDSWU<span>41</span></h1>
-    <p class="intro">รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41</p>
-    <a class="go" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a>
-    <p class="note">ใช้บัญชีมหาวิทยาลัย <strong>@g.swu.ac.th</strong> เพื่อเข้าคลัง</p>
+    <h1><span class="ln"><span class="a w">MEDSWU</span></span><span class="ln"><span class="a n41">41</span></span></h1>
+    <p class="intro a">รวมคลิปเลคเชอร์ ไฟล์ประกอบการเรียน และแหล่งทบทวนของนิสิตแพทย์ มศว รุ่น 41</p>
+    <a class="go a" href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbxT_LwfFs9lEkbr7gP5QuRu3dk6dGEIcVDfyTo88hsADClp1GxrA8iJ_rLTCT8Y2-4r/exec?go=1">เข้าสู่ระบบด้วยบัญชี มศว</a>
+    <p class="note a">ใช้บัญชีมหาวิทยาลัย <strong>@g.swu.ac.th</strong> เพื่อเข้าคลัง</p>
     
   </div>
-  <img class="photo" src="hero.jpg" alt="" width="600" height="750" fetchpriority="high">
+  <div class="photo a"><img src="hero.jpg" alt="" width="600" height="750" fetchpriority="high"></div>
 </main>
+
+<script src="gsap.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  if(!window.gsap||!root.classList.contains("anim")){root.classList.remove("anim");return;}
+  var ease="expo.out";
+  gsap.set(".a",{visibility:"visible"});
+  root.classList.remove("anim");
+  var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var tl=gsap.timeline({defaults:{ease:ease}});
+  tl.from(".photo",{clipPath:"inset(18% 0% 0% 22% round 26px 90px 26px 26px)",duration:1.1},0)
+    .fromTo(".photo img",{scale:1.14},{scale:fine?1.04:1,duration:1.6},0)
+    .from("header",{autoAlpha:0,y:-8,duration:.5},.05)
+    .from("h1 .w",{yPercent:105,duration:.8},.15)
+    .from("h1 .n41",{yPercent:105,duration:.8},.24)
+    .from(".intro,.go,.note",{autoAlpha:0,y:12,duration:.6,stagger:.06},.38);
+  // On a desktop, the photo drifts a few pixels with the mouse.
+  if(fine){
+    var img=document.querySelector(".photo img");
+    var mx=gsap.quickTo(img,"x",{duration:.9,ease:"power3"}),my=gsap.quickTo(img,"y",{duration:.9,ease:"power3"});
+    addEventListener("pointermove",function(e){mx((e.clientX/innerWidth-.5)*-14);my((e.clientY/innerHeight-.5)*-10);});
+  }
+})();
+</script>
 </body>
 </html>
