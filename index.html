@@ -541,6 +541,17 @@ body.fest #screen:not(.quizzing)>.card{padding-top:30px!important}
 #screen .gpick button{flex:1 1 118px!important}
 #screen .bar h2{text-shadow:0 2px 0 #120c1f!important}
 
+/* ตัวหนังสือ: เงาหัวข้อไม่ซ้อน ตัดบรรทัดสวย ปุ่มเลือกเพศดูออก เมนูล่างไม่ล้น */
+#screen>.card>.row:first-child h2,#screen>.card h2,#screen .bar h2{text-shadow:0 1px 0 #120c1f!important}
+#screen p,#screen .mut,#pop p{text-wrap:pretty}
+#screen#screen .gpick button:not(.on){background:#4a5590!important}
+#screen#screen .nums button:not(.done):not(.cur){background:#4a5590!important}
+#screen#screen .nums button.cur{background:#ffd35c!important;color:#2a1d45!important}
+body.fest #screen>.card>.row:first-child::after{background-repeat:round no-repeat}
+#nav button{padding:3px 0!important;line-height:1.3}
+#nav button span{line-height:1.15!important}
+#nav button.on span{transform:none}
+
 @supports not (aspect-ratio:1/1){.video{min-height:190px}.libvideo iframe{height:52vw;max-height:420px}}
 </style></head><body>
 <div id="home">
@@ -2334,7 +2345,7 @@ function big(el,w){
   var q=w.petOnly?[20,15,21,21]:w.pet?[3,2,38,36]:[2,2,30,36],side=Math.max(q[2],q[3]),z=288/side;
   c.drawImage(full,q[0]*8,q[1]*8,q[2]*8,q[3]*8,(side-q[2])/2*z,(side-q[3])/2*z,q[2]*z,q[3]*z);idle(el,z/2);
 }
-function genderPick(){var f=V.me.gender==='f';return '<div class="gpick" role="group" aria-label="เลือกตัวละคร">'+[['m','♂ ผู้ชาย'],['f','♀ ผู้หญิง']].map(function(g){var on=(g[0]==='f')===f;return '<button class="'+(on?'on':'')+'" data-act="look" data-g="'+g[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+g[1]+'</button>'}).join('')+'</div>'}
+function genderPick(){var f=V.me.gender==='f';return '<div class="gpick" role="group" aria-label="เลือกตัวละคร">'+[['m','ผู้ชาย'],['f','ผู้หญิง']].map(function(g){var on=(g[0]==='f')===f;return '<button class="'+(on?'on':'')+'" data-act="look" data-g="'+g[0]+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+g[1]+'</button>'}).join('')+'</div>'}
 function tag(has,on){return '<em class="st '+(on?'use':has?'got':'lock')+'">'+(on?'⭐ กำลังใส่':has?'✓ ปลดล็อกแล้ว':'🔒 ล็อกอยู่')+'</em>'}
 /* ปลดล็อกแล้วอยู่บน (ที่ใส่อยู่มาก่อน) ยังล็อกอยู่ด้านล่าง */
 function groups(list){
@@ -2614,7 +2625,7 @@ function libDocRow(i,withCourse,keys){
   if(sn&&viewUrl(u))btn+='<a class="dlbtn ghost" target="_blank" rel="noopener" href="'+esc(plain(i.u))+'" title="เปิดต้นฉบับใน SharePoint">ต้นฉบับ ↗</a>';
   (keys||[]).forEach(function(k,n){if(!href(k))return;btn+=open(k,'เฉลย'+(keys.length>1?' '+(n+1):''),1)});
   var nm=niceName(i,!withCourse&&room==='library'),kind=(type||'LINK').toUpperCase();
-  return '<div class="item row clip doc"><div class="grow" style="overflow-wrap:break-word;word-break:break-word"><b class="fname">'+esc(nm.t)+'</b><div class="mut"><span class="ftag">'+esc(kind.slice(0,4))+'</span>'+[nm.by?esc(nm.by):'',withCourse?esc(i.c):'',sn?'รุ่น '+sn[1]:'',withCourse||!sn?esc(i.k):''].filter(Boolean).join(' · ')+'</div></div><div class="acts">'+btn+'</div></div>';
+  return '<div class="item row clip doc"><div class="grow" style="overflow-wrap:break-word;word-break:break-word"><b class="fname">'+esc(nm.t)+'</b><div class="mut"><span class="ftag">'+esc(kind)+'</span>'+[nm.by?esc(nm.by):'',withCourse?esc(i.c):'',sn?'รุ่น '+sn[1]:'',withCourse||!sn?esc(i.k):''].filter(Boolean).join(' · ')+'</div></div><div class="acts">'+btn+'</div></div>';
 }
 function libClipRow(c){
   var seen=LIBDATA.watched.indexOf(c.id)>=0,n=Lib.docsFor(c,LIBDATA.items).length;
@@ -3382,7 +3393,7 @@ function festAt(d){
         if(t.drape){px(left?0:W-sideW,y,sideW,3,leaf[1]);px(left?0:W-sideW,y,2,3,leaf[0]);px(left?sideW:W-sideW-1,y,1,3,gold);if(y%12<3){flower(x,y+1,gold,small?1:2)}}
         else clump(x,y,small?(home?3:2):mode==='map'?3:4)}
       for(var y=y0+10,i=0;y<y1-4;y+=small?20:15,i++){var x=bx+Math.sin(y/9+left*3)*1.6;
-        if(i%3===2)art(t.hang[(i/3|0)%t.hang.length],Math.round(left?x+2:x-2),y,cur.fx==='lantern'?C[0]:dot[i%3]);else{flower(x,y,dot[(i+left)%3],small?1:2);if(i%3===1)lights.push([Math.round(x)+(left?3:-4),y+5])}}});
+        if(i%3===2&&(home||!small))art(t.hang[(i/3|0)%t.hang.length],Math.round(left?x+2:x-2),y,cur.fx==='lantern'?C[0]:dot[i%3]);else{flower(x,y,dot[(i+left)%3],small?1:2);if(i%3===1)lights.push([Math.round(x)+(left?3:-4),y+5])}}});
     /* มุม */
     var R0=inr?(small?7:10):small?9:17;
     function corner(cx,cy,sx,sy){
@@ -3401,7 +3412,7 @@ function festAt(d){
     }
     if(top){corner(0,0,1,1);corner(W-1,0,-1,1)}
     if(!home&&small)R0=6;
-    var by=home?H-1:H-(small?32:30);corner(0,by,1,-1);corner(W-1,by,-1,-1);
+    var by=home?H-1:H-(small?32:30);if(home||!small){corner(0,by,1,-1);corner(W-1,by,-1,-1)}
     return {cv:o,lights:lights};
   }
   window.FTRIM=TRIM;
